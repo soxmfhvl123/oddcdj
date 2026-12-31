@@ -240,7 +240,7 @@ function index() {
   const rows = [...camps, ...stills].map(r => [rnd7(), r]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const heroImgs = [...D.works.map(w => w.images[0].src), ...D.products.filter(p => p.cast).map(p => p.src)];
   app.innerHTML = `<div class="head">${giantLogo(heroImgs)}
-    <div class="meta c m3"><span></span><span>A studio that casts faces for brands.</span>
+    <div class="meta c m3"><span></span><span>AI studio for your brands.</span>
     <span><a href="#/faces">Faces [${D.faces.length}]</a> &nbsp; <a href="#sec-c">Campaigns [${camps.length}]</a> &nbsp; <a href="#/clients">Works [${D.brands.length}]</a> &nbsp; <a href="#sec-s">Stills [${stills.length}]</a></span></div></div>
     ${kvBand("loop")}<div class="page"><section class="sec"><div class="sech c"><span>Index [${rows.length}]</span><span class="toggle"><a href="#" data-v="list" class="${view === "list" ? "on" : ""}">List</a><a href="#" data-v="grid" class="${view === "grid" ? "on" : ""}">Grid</a></span></div>
     <div id="ix"></div></section></div>`;

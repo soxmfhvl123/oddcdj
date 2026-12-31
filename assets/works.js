@@ -23,7 +23,7 @@
       ...w.images.map((i) => i.prompt || "")].join(" ").toLowerCase()]));
     const leads = D.works.filter((w) => w.featured);
     if (!leads.length && D.works[0]) leads.push(D.works[0]);
-    box.innerHTML = (leads.length ? opener(leads) : "") + `<p class="tagline">A studio that casts faces for brands.</p><div class="filters" id="filters"></div><div id="list"></div>`;
+    box.innerHTML = (leads.length ? opener(leads) : "") + `<p class="tagline">AI studio for your brands.</p><div class="filters" id="filters"></div><div id="list"></div>`;
     filtersEl = box.querySelector("#filters");
     listEl = box.querySelector("#list");
     filtersEl.addEventListener("click", (e) => {
