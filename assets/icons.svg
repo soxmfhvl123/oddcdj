@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- CDJAI line icons, 24x24, stroke = currentColor. Heart/bookmark fill with --fill (default none). -->
+  <symbol id="home" viewBox="0 0 24 24">
+    <path d="M3.5 11.2 12 4l8.5 7.2M5.8 9.6V20h12.4V9.6M10 20v-5.2h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="m15.6 15.6 4.9 4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 24">
+    <path style="fill:var(--fill,none)" d="M12 19.8s-7.6-4.5-7.6-10.1A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.6 2.4c0 5.6-7.6 10.1-7.6 10.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24">
+    <path style="fill:var(--fill,none)" d="M6.5 3.8h11v16.6L12 16.5l-5.5 3.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="share" viewBox="0 0 24 24">
+    <path d="M12 14.8V3.8M7.6 8.1 12 3.7l4.4 4.4M5.2 12.6v7.6h13.6v-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24">
+    <path d="M4.3 6.3h15.4v13.4H4.3ZM4.3 10.2h15.4M8.6 3.8v4.4M15.4 3.8v4.4M9.2 14.7l2 2 3.7-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6.2 6.2 11.6 11.6M17.8 6.2 6.2 17.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M8.2 5.6v12.8l10.2-6.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 24 24">
+    <path d="M4.5 9.4h3.3l4.6-3.9v13l-4.6-3.9H4.5ZM15.6 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mute" viewBox="0 0 24 24">
+    <path d="M4.5 9.4h3.3l4.6-3.9v13l-4.6-3.9H4.5ZM15.8 9.6l4.8 4.8M20.6 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24">
+    <path d="M12 20.5s-5.8-5.6-5.8-10.2a5.8 5.8 0 0 1 11.6 0c0 4.6-5.8 10.2-5.8 10.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="12" cy="10.3" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 11v5.4M12 7.8v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>
