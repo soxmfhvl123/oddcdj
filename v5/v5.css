@@ -167,8 +167,10 @@ form.bf .lab{display:flex;flex-direction:column;border-bottom:1px solid var(--fg
 .glogo svg{display:block;width:100%;height:auto;overflow:visible}
 .glogo .ph{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
 .glogo .ph.on{opacity:1;visibility:visible;transition:opacity .5s ease}
-.glogo .ink{transition:opacity .5s ease}
-.glogo.lit .ink{opacity:0}
+.glogo .ink{transition:opacity .5s ease,fill .5s ease}
+/* photos sit on a grey letter and are screened over it, so dark parts of a photo never melt into the black page */
+.glogo .ph{mix-blend-mode:screen}
+.glogo.lit .ink{opacity:1}
 .head.mini .glogo{width:min(340px,60vw)}
 .head.mini .glogo .ph{opacity:0!important;visibility:hidden!important}
 .head.mini .glogo .ink{opacity:1!important}
@@ -188,6 +190,8 @@ form.bf .lab{display:flex;flex-direction:column;border-bottom:1px solid var(--fg
 .grid a,.fview .ph,.fbig img,.hero{background:#111416}
 .lb{background:#050607}
 .glogo .ink{fill:var(--fg)}
+.glogo.lit .ink{fill:#4d545b}
+.head.mini .glogo.lit .ink{fill:var(--fg)}
 .crest{filter:invert(1)}
 .crestlink{display:none!important}
 .head{padding-top:max(var(--pad),18px)}

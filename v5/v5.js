@@ -253,13 +253,14 @@ function index() {
     <div id="ix"></div></section></div>`;
   kvMount();
   const ix = document.getElementById("ix"), g = app.querySelector(".glogo") || app.querySelector(".giant");
-  /* endless: the whole index repeats as you near the bottom */
+  
+  /* every photo once, added in batches while scrolling; stops at the end (no endless repeat) */
   const BATCH = 96; let pos = 0;
-  const chunk = () => { const part = []; for (let k = 0; k < BATCH; k++) part.push(rows[(pos + k) % rows.length]); pos += BATCH; return view === "list"
+  const chunk = () => { const part = rows.slice(pos, pos + BATCH); pos += BATCH; return view === "list"
       ? part.map(r => `<a href="${r.href}" data-src="${r.src}"><span class="t">${esc(r.t)}</span><span>${esc(r.a)}</span><span class="h">${esc(r.b)}</span><span class="h">${r.d}</span></a>`).join("")
       : part.map(r => `<a href="${r.href}" data-src="${r.src}"><img loading="lazy" decoding="async" src="${R + r.src}" alt=""><span>${esc(r.t)}</span></a>`).join(""); };
   let box, reps = 0;
-  const more = () => { if (!box || reps >= 400) return; const n = box.children.length; box.insertAdjacentHTML("beforeend", chunk()); reps++; if (view === "grid") stagger(app, n); };
+  const more = () => { if (!box || pos >= rows.length) return; const n = box.children.length; box.insertAdjacentHTML("beforeend", chunk()); reps++; if (view === "grid") stagger(app, n); };
   const draw = () => { ix.innerHTML = view === "list" ? `<div class="rows"></div>` : `<div class="grid stag"></div>`;
     box = ix.firstElementChild; reps = 0; pos = 0; more();
     app.querySelectorAll(".toggle a").forEach(x => x.classList.toggle("on", x.dataset.v === view)); };
