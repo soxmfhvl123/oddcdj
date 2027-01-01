@@ -36,7 +36,7 @@ function logoMask(st) {
     if (c === "O") o += rr(x, 0, w, H, R, "#fff") + rr(x + s, s, w - 2 * s, H - 2 * s, ri, "#000");
     if (c === "D") o += dpath(x, 0, w, H, R, "#fff") + dpath(x + s, s, w - 2 * s, H - 2 * s, ri, "#000");
     if (c === "C") { const g = Math.max(LG.gap, s * 1.05); o += rr(x, 0, w, H, R, "#fff") + rr(x + s, s, w - 2 * s, H - 2 * s, ri, "#000") + `<rect x="${x + w * 0.55}" y="${H / 2 - g / 2}" width="${w}" height="${g}" fill="#000"/>`; }
-    if (c === "J") { const r = Math.min(R, w / 2); o += rr(x, -H, w, 2 * H, r, "#fff") + rr(x + s, -H, w - 2 * s, 2 * H - s, Math.max(r - s, 0), "#000") + `<rect x="${x - 1}" y="-1" width="${s + 2 + Math.max(r - s, 0)}" height="${H - s + 1}" fill="#000"/>`; }
+    if (c === "J") { const r = Math.min(R, w / 2); o += rr(x, -H, w, 2 * H, r, "#fff") + rr(x + s, -H, w - 2 * s, 2 * H - s, Math.max(r - s, 0), "#000") + `<rect x="${x - 1}" y="-1" width="${s + 2}" height="${H * 0.64 + 1}" fill="#000"/>`; }
   });
   return o + `<rect x="-20" y="-40" width="${LG.W + 40}" height="40" fill="#000"/>`;
 }
