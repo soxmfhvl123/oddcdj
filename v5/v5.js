@@ -36,7 +36,7 @@ function logoMask(st) {
     if (c === "O") o += rr(x, 0, w, H, R, "#fff") + rr(x + s, s, w - 2 * s, H - 2 * s, ri, "#000");
     if (c === "D") o += dpath(x, 0, w, H, R, "#fff") + dpath(x + s, s, w - 2 * s, H - 2 * s, ri, "#000");
     if (c === "C") { const g = Math.max(LG.gap, s * 1.05); o += rr(x, 0, w, H, R, "#fff") + rr(x + s, s, w - 2 * s, H - 2 * s, ri, "#000") + `<rect x="${x + w * 0.55}" y="${H / 2 - g / 2}" width="${w}" height="${g}" fill="#000"/>`; }
-    if (c === "J") { const r = Math.min(R, w / 2); o += rr(x, -H, w, 2 * H, r, "#fff") + rr(x + s, -H, w - 2 * s, 2 * H - s, Math.max(r - s, 0), "#000") + `<rect x="${x - 1}" y="-1" width="${s + 2}" height="${H * 0.64 + 1}" fill="#000"/>`; }
+    if (c === "J") { const r = Math.min(R, w / 2); o += rr(x, -H, w, 2 * H, r, "#fff") + rr(x + s, -H, w - 2 * s, 2 * H - s, Math.max(r - s, 0), "#000") + `<rect x="${x - 1}" y="-1" width="${s + 2 + Math.max(r - s, 0)}" height="${H - s + 1}" fill="#000"/>`; }
   });
   return o + `<rect x="-20" y="-40" width="${LG.W + 40}" height="40" fill="#000"/>`;
 }
@@ -50,9 +50,9 @@ function animateLogo(root = app, every = 1700) {
   const el = root.querySelector(".glogo"); if (!el) return;
   const mg = el.querySelector(".lmg"), ink = el.querySelector(".ink"), ph = el.querySelectorAll(".ph"), N = 6;
   /* photos inside the letters, crossfading; the black letters fade out under them so no dark edge shows */
-  const imgs = JSON.parse(el.dataset.imgs || "[]"); imgs.slice(0, 12).forEach(s => { const i = new Image(); i.src = R + hi(s); });
-  let a = 0, i = 0, hold = false;
-  const show = src => { a ^= 1; ph[a].setAttribute("href", R + hi(src)); ph[a].classList.add("on"); ph[a ^ 1].classList.remove("on"); el.classList.add("lit"); };
+  const imgs = JSON.parse(el.dataset.imgs || "[]"); imgs.slice(0, 4).forEach(s => hiLoad(s, () => {}));
+  let a = 0, i = 0, hold = false, tok = 0;
+  const show = src => { const my = ++tok; hiLoad(src, u => { if (my !== tok) return; a ^= 1; ph[a].setAttribute("href", u); ph[a].classList.add("on"); ph[a ^ 1].classList.remove("on"); el.classList.add("lit"); }); };
   el._show = src => { hold = true; show(src); }; el._release = () => { hold = false; };
   if (imgs.length) { show(imgs[0]); const iv = setInterval(() => { if (!hold) { i = (i + 1) % imgs.length; show(imgs[i]); } }, every); cleanup.push(() => clearInterval(iv)); }
   /* variable weight: each letter's stroke eases to a new random weight */
@@ -67,7 +67,10 @@ function animateLogo(root = app, every = 1700) {
     () => { const t = Math.floor(rnd(0, N)); return [...Array(N)].map((_, k) => k === t ? pick([8, 36]) : 22); },
     () => Array(N).fill(22)];
   let from = cur.slice(), to = cur.slice(), t0 = 0, dur = 1300, delays = Array(N).fill(0), raf = 0, timer = 0;
-  const step = now => { let done = true;
+  let lastF = 0;
+  const idle = () => document.hidden || (el.closest(".head") || el).classList.contains("mini");
+  const step = now => { if (idle()) { raf = 0; timer = setTimeout(() => { t0 += 400; raf = requestAnimationFrame(step); }, 400); return; }
+    if (now - lastF < 33) { raf = requestAnimationFrame(step); return; } lastF = now; let done = true;
     cur = cur.map((_, k) => { const u = Math.min(1, Math.max(0, (now - t0 - delays[k]) / dur)); if (u < 1) done = false; return from[k] + (to[k] - from[k]) * EASE(u); });
     set(cur); if (!done) raf = requestAnimationFrame(step); else timer = setTimeout(next, rnd(900, 1800)); };
   const next = () => { if (!el.isConnected) return; from = cur.slice(); to = pick(T)();
@@ -169,6 +172,9 @@ function motion(root = app) {
 }
 
 const HI_C = new Set(); /* faces that have a big strip */
+const HI_M = new Map(); /* src -> url that actually loads (big copy, else the normal one) */
+function hiLoad(src, cb) { const h = R + hi(src), o = R + src; if (h === o) return cb(o); if (HI_M.has(src)) return cb(HI_M.get(src));
+  const i = new Image(); i.onload = () => { HI_M.set(src, h); cb(h); }; i.onerror = () => { HI_M.set(src, o); cb(o); }; i.src = h; }
 function hi(s) { const m = /media\/v3\/(p|w)\/(.+?)(\.t)?\.webp$/.exec(s || ""); if (m) return `media/v3/hi/${m[1]}_${m[2]}.webp`;
   const c = /media\/(?:cast|avatar)\/(CDJ-\d+)\.webp$/.exec(s || ""); return c && HI_C.has(c[1]) ? `media/v3/hi/c_${c[1]}.webp` : s; }
 /* on scroll: photos fade out, the word shrinks and stays at the top */
@@ -177,13 +183,14 @@ addEventListener("scroll", () => { const h = document.querySelector(".head"); if
   if (!mini && y > 160) { mini = true; h.classList.add("mini"); } else if (mini && y < 30) { mini = false; h.classList.remove("mini"); } }, {passive: true});
 /* grid: each column nudged down a little so rows don't line up */
 const STAG = [0, 46, 14, 64, 28, 6, 52, 20, 38, 10];
-function stagger(root = app) {
-  root.querySelectorAll(".grid.stag").forEach(gr => { const items = [...gr.children]; if (!items.length) return;
-    const lefts = [...new Set(items.map(a => a.offsetLeft))].sort((a, b) => a - b);
-    let max = 0; items.forEach(a => { const o = STAG[lefts.indexOf(a.offsetLeft) % STAG.length]; a.style.transform = `translateY(${o}px)`; max = Math.max(max, o); });
-    gr.style.paddingBottom = max + "px"; });
+function stagger(root = app, from = 0) {
+  root.querySelectorAll(".grid.stag").forEach(gr => { const all = gr.children; if (!all.length) return;
+    /* column count from the first row only (reading offsetLeft of thousands of tiles stalls the page) */
+    const top = all[0].offsetTop; let cols = 0; while (cols < all.length && all[cols].offsetTop === top) cols++; cols = Math.max(1, cols);
+    let max = 0; for (let k = from; k < all.length; k++) { const o = STAG[(k % cols) % STAG.length]; all[k].style.transform = `translateY(${o}px)`; max = Math.max(max, o); }
+    if (!from) gr.style.paddingBottom = Math.max(...STAG.slice(0, cols)) + "px"; });
 }
-addEventListener("resize", () => stagger());
+let _stT = 0; addEventListener("resize", () => { clearTimeout(_stT); _stT = setTimeout(() => stagger(), 200); });
 function fit(root = app) { requestAnimationFrame(() => _fit(root)); }
 function _fit(root) {
   root.querySelectorAll(".giant").forEach(g => { const w = g.querySelector(".w"), h = g.closest(".head"), m = h && h.classList.contains("mini");
@@ -204,9 +211,9 @@ addEventListener("resize", () => fit());
 function animateGiant(root = app, every = 1700) {
   root.querySelectorAll(".giant").forEach(g => {
     const imgs = JSON.parse(g.dataset.imgs || "[]"); if (!imgs.length) return;
-    imgs.slice(0, 12).forEach(s => { const i = new Image(); i.src = R + hi(s); });
-    const fills = g.querySelectorAll(".fill"); let i = 0, a = 0, hold = false;
-    const show = src => { a ^= 1; fills[a].style.backgroundImage = `url("${R + hi(src)}")`; fills[a].style.backgroundPosition = hi(src) !== src ? "center 50%" : ""; fills[a].classList.add("on"); fills[a ^ 1].classList.remove("on"); };
+    imgs.slice(0, 4).forEach(s => hiLoad(s, () => {}));
+    const fills = g.querySelectorAll(".fill"); let i = 0, a = 0, hold = false, tok = 0;
+    const show = src => { const my = ++tok; hiLoad(src, u => { if (my !== tok) return; a ^= 1; fills[a].style.backgroundImage = `url("${u}")`; fills[a].style.backgroundPosition = u !== R + src ? "center 50%" : ""; fills[a].classList.add("on"); fills[a ^ 1].classList.remove("on"); }); };
     g._show = src => { hold = true; show(src); }; g._release = () => { hold = false; };
     show(imgs[0]);
     const iv = setInterval(() => { if (hold) return; i = (i + 1) % imgs.length; show(imgs[i]); }, every);
@@ -247,13 +254,14 @@ function index() {
   kvMount();
   const ix = document.getElementById("ix"), g = app.querySelector(".glogo") || app.querySelector(".giant");
   /* endless: the whole index repeats as you near the bottom */
-  const chunk = () => view === "list"
-      ? rows.map(r => `<a href="${r.href}" data-src="${r.src}"><span class="t">${esc(r.t)}</span><span>${esc(r.a)}</span><span class="h">${esc(r.b)}</span><span class="h">${r.d}</span></a>`).join("")
-      : rows.map(r => `<a href="${r.href}" data-src="${r.src}"><img loading="lazy" src="${R + r.src}" alt=""><span>${esc(r.t)}</span></a>`).join("");
+  const BATCH = 96; let pos = 0;
+  const chunk = () => { const part = []; for (let k = 0; k < BATCH; k++) part.push(rows[(pos + k) % rows.length]); pos += BATCH; return view === "list"
+      ? part.map(r => `<a href="${r.href}" data-src="${r.src}"><span class="t">${esc(r.t)}</span><span>${esc(r.a)}</span><span class="h">${esc(r.b)}</span><span class="h">${r.d}</span></a>`).join("")
+      : part.map(r => `<a href="${r.href}" data-src="${r.src}"><img loading="lazy" decoding="async" src="${R + r.src}" alt=""><span>${esc(r.t)}</span></a>`).join(""); };
   let box, reps = 0;
-  const more = () => { if (!box || reps >= 60) return; box.insertAdjacentHTML("beforeend", chunk()); reps++; if (view === "grid") stagger(); };
+  const more = () => { if (!box || reps >= 400) return; const n = box.children.length; box.insertAdjacentHTML("beforeend", chunk()); reps++; if (view === "grid") stagger(app, n); };
   const draw = () => { ix.innerHTML = view === "list" ? `<div class="rows"></div>` : `<div class="grid stag"></div>`;
-    box = ix.firstElementChild; reps = 0; more(); more();
+    box = ix.firstElementChild; reps = 0; pos = 0; more();
     app.querySelectorAll(".toggle a").forEach(x => x.classList.toggle("on", x.dataset.v === view)); };
   ix.insertAdjacentHTML("afterend", `<div class="sentinel"></div>`);
   const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; more();

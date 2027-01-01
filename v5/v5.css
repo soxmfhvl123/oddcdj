@@ -165,12 +165,12 @@ form.bf .lab{display:flex;flex-direction:column;border-bottom:1px solid var(--fg
 .head.mini .crest{height:22px;margin-bottom:6px}
 .glogo{width:100%;margin:0 auto;transition:width .7s cubic-bezier(.65,0,.35,1)}
 .glogo svg{display:block;width:100%;height:auto;overflow:visible}
-.glogo .ph{opacity:0;transition:opacity .5s ease}
-.glogo .ph.on{opacity:1}
+.glogo .ph{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.glogo .ph.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .glogo .ink{transition:opacity .5s ease}
 .glogo.lit .ink{opacity:0}
 .head.mini .glogo{width:min(340px,60vw)}
-.head.mini .glogo .ph{opacity:0!important}
+.head.mini .glogo .ph{opacity:0!important;visibility:hidden!important}
 .head.mini .glogo .ink{opacity:1!important}
 .head{transition:padding .7s cubic-bezier(.65,0,.35,1)}
 .head .giant .w,.head .giant .fill{padding-left:.03em;padding-right:.03em}

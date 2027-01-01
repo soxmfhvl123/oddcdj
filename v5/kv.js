@@ -112,8 +112,10 @@ function mount(cv,opt={}){
   addEventListener('pointermove',onMove,{passive:true});
   const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf&&!dead) raf=requestAnimationFrame(frame);}); io.observe(cv);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastTs=0;
   function frame(ts){
-    raf=0; const dpr=Math.min(devicePixelRatio||1,1.5), Wd=Math.max(2,Math.round(cv.clientWidth*dpr)), Hd=Math.max(2,Math.round(cv.clientHeight*dpr));
+    raf=0; if(ts-lastTs<31&&!(o.still||reduce)){ if(vis&&!dead) raf=requestAnimationFrame(frame); return; } lastTs=ts;
+    const dpr=Math.min(devicePixelRatio||1,1), Wd=Math.max(2,Math.round(cv.clientWidth*dpr)), Hd=Math.max(2,Math.round(cv.clientHeight*dpr));
     if(cv.width!==Wd||cv.height!==Hd){cv.width=Wd;cv.height=Hd;}
     const clock=(ts-start)/1000, dt=Math.min(.1,Math.max(0,clock-last)); last=clock;
     const frozen=o.still||reduce, t=frozen?(o.t0||16.5):clock+o.t0, lw=cv.clientWidth, lh=cv.clientHeight;
